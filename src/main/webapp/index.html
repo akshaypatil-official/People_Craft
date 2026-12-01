@@ -17,7 +17,192 @@
 
 <link rel="stylesheet" href="css/style.css">
 <style>
+.services-section {
+  padding: 80px 0;
+  background-color: #fafafa;
+}
 
+.services-section .section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 50px auto;
+}
+
+.services-section .section-heading small {
+  color: #e87532;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.services-section .section-heading h2 {
+  color: #0b2239;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.services-section .section-heading p {
+  color: #666666;
+  font-size: 16px;
+}
+
+/* कार्ड्सची उंची स्वतंत्र ठेवण्यासाठी (बाजूची कार्ड्स न ताणण्यासाठी) */
+#servicesAccordion {
+  display: flex !important;
+  align-items: flex-start !important;
+}
+
+/* कॉमन कार्ड डिझाइन आणि एकसारखी साईज */
+#servicesAccordion .service-card {
+  border-radius: 18px !important;
+  padding: 32px 28px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.35s ease !important;
+  
+  /* बंद असताना तिन्ही कार्ड्सची साईज तंतोतंत एकसारखी ठेवण्यासाठी */
+  min-height: 270px !important; 
+  height: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* कार्डच्या वरच्या बाजूला रंगीत पट्टी */
+#servicesAccordion .service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+}
+
+/* Hover इफेक्ट */
+#servicesAccordion .service-card:hover {
+  transform: translateY(-7px) !important;
+}
+
+/* =========================================
+   कार्ड १: HR Consulting (वॉर्म पीच आणि ऑरेंज कार्ड)
+========================================= */
+#servicesAccordion > div:nth-child(1) .service-card {
+  background: linear-gradient(145deg, #fffaf6 0%, #ffede0 100%) !important;
+  border: 1px solid #ffd8be !important;
+}
+#servicesAccordion > div:nth-child(1) .service-card::before {
+  background: linear-gradient(90deg, #e87532, #ff9e66);
+}
+#servicesAccordion > div:nth-child(1) .service-card:hover,
+#servicesAccordion > div:nth-child(1) .service-card[aria-expanded="true"] {
+  border-color: #e87532 !important;
+  box-shadow: 0 16px 36px rgba(232, 117, 50, 0.18) !important;
+}
+
+/* =========================================
+   कार्ड २: HR Operations (सॉफ्ट स्काय ब्लू कार्ड)
+========================================= */
+#servicesAccordion > div:nth-child(2) .service-card {
+  background: linear-gradient(145deg, #f7faff 0%, #e3eeff 100%) !important;
+  border: 1px solid #c7dcff !important;
+}
+#servicesAccordion > div:nth-child(2) .service-card::before {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+#servicesAccordion > div:nth-child(2) .service-card:hover,
+#servicesAccordion > div:nth-child(2) .service-card[aria-expanded="true"] {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 16px 36px rgba(59, 130, 246, 0.18) !important;
+}
+
+/* =========================================
+   कार्ड ३: HR Process Transformation (मिंट ग्रीन / टील कार्ड)
+========================================= */
+#servicesAccordion > div:nth-child(3) .service-card {
+  background: linear-gradient(145deg, #f5fdf9 0%, #dcf7ea 100%) !important;
+  border: 1px solid #b5ebd1 !important;
+}
+#servicesAccordion > div:nth-child(3) .service-card::before {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+#servicesAccordion > div:nth-child(3) .service-card:hover,
+#servicesAccordion > div:nth-child(3) .service-card[aria-expanded="true"] {
+  border-color: #10b981 !important;
+  box-shadow: 0 16px 36px rgba(16, 185, 129, 0.18) !important;
+}
+
+/* =========================================
+   तुमचा मूळ आयकॉन बॉक्स (तसाच ठेवला आहे)
+========================================= */
+#servicesAccordion .service-icon {
+  width: 60px !important;
+  height: 60px !important;
+  background-color: #ffffff !important; /* रंगीत कार्डवर आयकॉन बॉक्स उठून दिसण्यासाठी */
+  color: #e87532 !important;
+  border: 1px solid #ffe0cc !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 26px !important;
+  margin-bottom: 22px !important;
+  box-shadow: 0 4px 12px rgba(232, 117, 50, 0.1) !important;
+  transition: all 0.3s ease !important;
+}
+
+#servicesAccordion .service-card:hover .service-icon,
+#servicesAccordion .service-card[aria-expanded="true"] .service-icon {
+  background-color: #e87532 !important;
+  color: #ffffff !important;
+  border-color: #e87532 !important;
+}
+
+/* टायटल आणि सब-टायटल */
+#servicesAccordion .service-card h4 {
+  color: #0b2239 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+}
+
+#servicesAccordion .service-card h6 {
+  color: #d97736 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  margin-bottom: 0 !important;
+}
+
+/* उघडल्यावर दिसणारी माहिती आणि लिस्ट */
+#servicesAccordion .service-card hr {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  margin: 20px 0 !important;
+  opacity: 1 !important;
+}
+
+#servicesAccordion .service-card p {
+  color: #444444 !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+  margin-bottom: 15px !important;
+}
+
+#servicesAccordion .service-card ul {
+  padding-left: 18px !important;
+  margin-bottom: 0 !important;
+}
+
+#servicesAccordion .service-card ul li {
+  color: #333333 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin-bottom: 8px !important;
+}
+
+#servicesAccordion .service-card ul li::marker {
+  color: #e87532 !important;
+}
 </style>
 </head>
 
@@ -102,7 +287,7 @@ About Us
 
 <div class="col-lg-7 about-box">
 <small class="text-uppercase fw-bold" style="color:#f07832;letter-spacing:3px;">
-01 | About Us
+ About Us
 </small>
 
 <h2 class="mt-3">Who We Are</h2>
@@ -154,106 +339,105 @@ people management systems.
 
 <!-- SERVICES -->
 <section class="section services-section" id="services">
-<div class="container">
+  <div class="container">
 
-<div class="section-heading">
-<small>02 | WHAT WE DO</small>
-<h2>Our Core Expertise</h2>
-<p>Three connected service pillars to support your people function.</p>
-</div>
+    <div class="section-heading">
+      <small>WHAT WE DO</small>
+      <h2>Our Core Expertise</h2>
+      <p>Three connected service pillars to support your people function.</p>
+    </div>
 
-<div class="row g-4">
+    <!-- येथे फक्त एकच row ठेवली आहे -->
+    <div class="row g-4 align-items-start" id="servicesAccordion">
 
-<!-- HR CONSULTING -->
-<div class="col-lg-4 col-md-6">
-<div class="service-card">
+      <!-- कार्ड १: HR Consulting -->
+      <div class="col-lg-4 col-md-6">
+        <div class="service-card" data-bs-toggle="collapse" data-bs-target="#hrConsultingDetails" role="button" aria-expanded="false" aria-controls="hrConsultingDetails">
+          <div class="service-icon">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+          <h4>HR Consulting</h4>
+          <h6>Building the right HR foundation for your business.</h6>
 
-<div class="service-icon">
-<i class="bi bi-graph-up-arrow"></i>
-</div>
+          <div class="collapse mt-3" id="hrConsultingDetails" data-bs-parent="#servicesAccordion">
+            <hr>
+            <p>
+              We help organisations design and implement HR frameworks
+              aligned with their business objectives and workforce requirements.
+            </p>
+            <ul>
+              <li>HR strategy and organisational structuring</li>
+              <li>HR policy and employee handbook development</li>
+              <li>HR audits and process assessments</li>
+              <li>Manpower planning and workforce structuring</li>
+              <li>Compensation and CTC structuring</li>
+              <li>Performance management frameworks</li>
+              <li>Employee engagement and retention strategies</li>
+              <li>Labour law and statutory compliance advisory</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-<h4>HR Consulting</h4>
-<h6>Building the right HR foundation for your business.</h6>
+      <!-- कार्ड २: HR Operations -->
+      <div class="col-lg-4 col-md-6">
+        <div class="service-card" data-bs-toggle="collapse" data-bs-target="#hrOperationsDetails" role="button" aria-expanded="false" aria-controls="hrOperationsDetails">
+          <div class="service-icon">
+            <i class="bi bi-people"></i>
+          </div>
+          <h4>HR Operations</h4>
+          <h6>Making everyday HR processes seamless and effective.</h6>
 
-<p>
-We help organisations design and implement HR frameworks
-aligned with their business objectives and workforce requirements.
-</p>
+          <div class="collapse mt-3" id="hrOperationsDetails" data-bs-parent="#servicesAccordion">
+            <hr>
+            <p>
+              We provide hands-on support to manage and streamline
+              the complete employee lifecycle, ensuring consistency,
+              accuracy and operational efficiency.
+            </p>
+            <ul>
+              <li>End-to-end employee lifecycle management</li>
+              <li>Recruitment coordination and onboarding</li>
+              <li>Employee documentation and personnel records</li>
+              <li>Attendance and leave management</li>
+              <li>Payroll processing coordination and validation</li>
+              <li>Employee query and grievance management</li>
+              <li>Employee benefits and insurance coordination</li>
+              <li>Employee separation and full & final settlement</li>
+              <li>HR MIS, dashboards and management reporting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-<ul>
-<li>HR strategy and organisational structuring</li>
-<li>HR policy and employee handbook development</li>
-<li>HR audits and process assessments</li>
-<li>Manpower planning and workforce structuring</li>
-<li>Compensation and CTC structuring</li>
-<li>Performance management frameworks</li>
-<li>Employee engagement and retention strategies</li>
-<li>Labour law and statutory compliance advisory</li>
-</ul>
+      <!-- कार्ड ३: HR Process Transformation -->
+      <div class="col-lg-4 col-md-6">
+        <div class="service-card" data-bs-toggle="collapse" data-bs-target="#hrTransformationDetails" role="button" aria-expanded="false" aria-controls="hrTransformationDetails">
+          <div class="service-icon">
+            <i class="bi bi-arrow-repeat"></i>
+          </div>
+          <h4>HR Process Transformation</h4>
+          <h6>Moving HR from manual processes to structured, technology-enabled operations.</h6>
 
-</div>
-</div>
+          <div class="collapse mt-3" id="hrTransformationDetails" data-bs-parent="#servicesAccordion">
+            <hr>
+            <p>
+              We help organisations identify process gaps, standardise
+              workflows and build scalable HR systems that support business growth.
+            </p>
+            <ul>
+              <li>Existing HR process assessment and gap analysis</li>
+              <li>HR process mapping and SOP development</li>
+              <li>HRMS (Human Resource Management System)</li>
+              <li>HRIS (Human Resource Information System)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-<!-- HR OPERATIONS -->
-<div class="col-lg-4 col-md-6">
-<div class="service-card">
+    </div>
 
-<div class="service-icon">
-<i class="bi bi-people"></i>
-</div>
-
-<h4>HR Operations</h4>
-<h6>Making everyday HR processes seamless and effective.</h6>
-
-<p>
-We provide hands-on support to manage and streamline
-the complete employee lifecycle, ensuring consistency,
-accuracy and operational efficiency.
-</p>
-
-<ul>
-<li>End-to-end employee lifecycle management</li>
-<li>Recruitment coordination and onboarding</li>
-<li>Employee documentation and personnel records</li>
-<li>Attendance and leave management</li>
-<li>Payroll processing coordination and validation</li>
-<li>Employee query and grievance management</li>
-<li>Employee benefits and insurance coordination</li>
-<li>Employee separation and full & final settlement</li>
-<li>HR MIS, dashboards and management reporting</li>
-</ul>
-
-</div>
-</div>
-
-<!-- HR TRANSFORMATION -->
-<div class="col-lg-4 col-md-6">
-<div class="service-card">
-
-<div class="service-icon">
-<i class="bi bi-arrow-repeat"></i>
-</div>
-
-<h4>HR Process Transformation</h4>
-<h6>Moving HR from manual processes to structured, technology-enabled operations.</h6>
-
-<p>
-We help organisations identify process gaps, standardise
-workflows and build scalable HR systems that support business growth.
-</p>
-
-<ul>
-<li>Existing HR process assessment and gap analysis</li>
-<li>HR process mapping and SOP development</li>
-<li>HRMS (Human Resource Management System)</li>
-<li>HRIS (Human Resource Information System)</li>
-</ul>
-
-</div>
-</div>
-
-</div>
-</div>
+  </div>
 </section>
 
 <!-- WHY CHOOSE US -->
@@ -565,7 +749,7 @@ workflows and build scalable HR systems that support business growth.
 <div class="container">
 
 <div class="section-heading">
-<small>03 | LET'S CONNECT</small>
+<small> LET'S CONNECT</small>
 <h2>Your People Craft Contacts</h2>
 <p>
 We would be pleased to understand your business needs
@@ -648,6 +832,10 @@ document.querySelectorAll('.navbar-nav .nav-link').forEach(function(link) {
     });
 });
 </script>
-
 </body>
+<style>
+/* सेक्शन हेडिंग डिझाइन */
+
+
+</style>
 </html>
